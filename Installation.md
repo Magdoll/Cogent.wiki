@@ -22,3 +22,24 @@ Instead of trying to install all of these packages on your own, I *highly recomm
 * [GMAP](http://research-pub.gene.com/gmap/)
 * [Mash](https://github.com/marbl/Mash/releases), tested on v1.0.2
 
+
+## Installation
+
+We will first install Anaconda and create a virtualenv under it.
+
+1. [Download](https://www.continuum.io/downloads) Anaconda latest version.
+2. Install Anaconda according to [tutorial](http://docs.continuum.io/anaconda/install#linux-install)
+
+```
+export PATH=$HOME/anaconda2/bin:$PATH
+http://conda.pydata.org/docs/_downloads/conda-cheatsheet.pdf
+-- create venv underAnaconda
+http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/
+conda create -n anaCogent python=2.7 anaconda
+source activate anaCogent
+-- install packages not in anaCogent
+conda install -n anaCogent biopython
+conda install -n anaCogent -c http://conda.anaconda.org/cgat bx-python
+conda install -c http://conda.anaconda.org/timcera pulp
+```
+
