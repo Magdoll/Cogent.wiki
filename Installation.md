@@ -58,17 +58,23 @@ conda install -c http://conda.anaconda.org/timcera pulp
 
 (5) Clone Cogent and install it
 ```
-cd <your_dir>
-git clone https://github.com/Magdoll/Cogent.git
-cd Cogent
-git submodule update --init --recursive
-cd  Complete-Striped-Smith-Waterman-Library/src
-make
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-cd ../../
-python setup.py build
-python setup.py install
+(anaCogent)-bash-4.1$ cd <your_dir>
+(anaCogent)-bash-4.1$ git clone https://github.com/Magdoll/Cogent.git
+(anaCogent)-bash-4.1$ cd Cogent
+(anaCogent)-bash-4.1$ git submodule update --init --recursive
+(anaCogent)-bash-4.1$ cd  Complete-Striped-Smith-Waterman-Library/src
+(anaCogent)-bash-4.1$ make
+(anaCogent)-bash-4.1$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+(anaCogent)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+(anaCogent)-bash-4.1$ cd ../../
+(anaCogent)-bash-4.1$ python setup.py build
+(anaCogent)-bash-4.1$ python setup.py install
 ```
 
 For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
+
+Now you should see that Cogent is installed by typing:
+```
+(anaCogent)-bash-4.1$ run_mash.py --version
+run_mash.py Cogent 1.0
+```
