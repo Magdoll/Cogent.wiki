@@ -111,5 +111,29 @@ alias mash=`<your_dir>/mash`
 You should add the `alias` line to your `.bashrc` or `.bash_profile` to avoid having to enter it every time you log in.
 
 
+## Testing Cogent
 
+Cogent includes a small example for testing. You can run it multiple ways.
+
+Via unittest:
+```
+cd <cogent_directory>
+python setup.py test
+```
+
+Directly running the test script:
+```
+python <cogent_directory>/Cogent/test/test_cogent.py
+```
+
+Or, running it as you would on a real sample, by executing several independent scripts:
+```
+cd <cogent_directory>/test_data
+run_mash.py test_human.fa 
+process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.k30.dist test_human
+reconstruct_contig.py test_human/0
+reconstruct_contig.py test_human/2
+```
+
+Details for what each scripts do are in the [tutorial here].
 
