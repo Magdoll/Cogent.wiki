@@ -34,6 +34,9 @@ bash ~/Downloads/Anaconda3-2.4.0-Linux-x86_64.sh
 export PATH=$HOME/anaconda2/bin:$PATH
 ```
 
+For the `export` line, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
+
+
 (3) Confirm conda is installed and update conda
 ```
 conda -V
@@ -52,3 +55,20 @@ conda install -n anaCogent biopython
 conda install -n anaCogent -c http://conda.anaconda.org/cgat bx-python
 conda install -c http://conda.anaconda.org/timcera pulp
 ```
+
+(5) Clone Cogent and install it
+```
+cd <your_dir>
+git clone https://github.com/Magdoll/Cogent.git
+cd Cogent
+git submodule update --init --recursive
+cd  Complete-Striped-Smith-Waterman-Library/src
+make
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+cd ../../
+python setup.py build
+python setup.py install
+```
+
+For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
