@@ -88,7 +88,7 @@ run_mash.py Cogent 1.0
 
 ## Installing GMAP and Mash
 
-1. Install [GMAP](http://research-pub.gene.com/gmap/) 
+(1) Install [GMAP](http://research-pub.gene.com/gmap/). If you already have GMAP, you can skip this step.
 
 ```
 wget http://research-pub.gene.com/gmap/src/gmap-gsnap-2015-12-31.v6.tar.gz
@@ -99,7 +99,7 @@ make
 make install
 ```
 
-2. Install [Mash](https://github.com/marbl/Mash/releases)
+(2) Install [Mash](https://github.com/marbl/Mash/releases). Here we download the pre-compiled binary and alias it.
 
 ```
 cd <your_dir>
