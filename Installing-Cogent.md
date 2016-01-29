@@ -135,5 +135,5 @@ reconstruct_contig.py test_human/0
 reconstruct_contig.py test_human/2
 ```
 
-Details for what each scripts do are in the [tutorial here].
+Details for what each scripts do are in [[Running Cogent]].
 
