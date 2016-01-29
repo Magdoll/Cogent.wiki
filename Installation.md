@@ -29,17 +29,26 @@ We will first install Anaconda and create a virtualenv under it.
 
 1. [Download](https://www.continuum.io/downloads) Anaconda latest version.
 2. Install Anaconda according to [tutorial](http://docs.continuum.io/anaconda/install#linux-install)
-
 ```
+bash ~/Downloads/Anaconda3-2.4.0-Linux-x86_64.sh
 export PATH=$HOME/anaconda2/bin:$PATH
-http://conda.pydata.org/docs/_downloads/conda-cheatsheet.pdf
--- create venv underAnaconda
-http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/
+```
+
+3. Confirm conda is installed and Update conda
+```
+conda -V
+conda update conda
+```
+
+4. Create a virtual environment ([tutorial](http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/)). I will call it `anaCogent`.
+```
 conda create -n anaCogent python=2.7 anaconda
 source activate anaCogent
--- install packages not in anaCogent
+```
+
+5. Install additional libraries that we need
+```
 conda install -n anaCogent biopython
 conda install -n anaCogent -c http://conda.anaconda.org/cgat bx-python
 conda install -c http://conda.anaconda.org/timcera pulp
 ```
-
