@@ -49,6 +49,12 @@ conda create -n anaCogent python=2.7 anaconda
 source activate anaCogent
 ```
 
+Once you have activated the virtualenv, you should see your prompt changing to something like this:
+
+```
+(anaCogent)-bash-4.1$
+```
+
 (5) Install additional libraries that we need
 ```
 conda install -n anaCogent biopython
@@ -58,17 +64,17 @@ conda install -c http://conda.anaconda.org/timcera pulp
 
 (5) Clone Cogent and install it
 ```
-(anaCogent)-bash-4.1$ cd <your_dir>
-(anaCogent)-bash-4.1$ git clone https://github.com/Magdoll/Cogent.git
-(anaCogent)-bash-4.1$ cd Cogent
-(anaCogent)-bash-4.1$ git submodule update --init --recursive
-(anaCogent)-bash-4.1$ cd  Complete-Striped-Smith-Waterman-Library/src
-(anaCogent)-bash-4.1$ make
-(anaCogent)-bash-4.1$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-(anaCogent)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-(anaCogent)-bash-4.1$ cd ../../
-(anaCogent)-bash-4.1$ python setup.py build
-(anaCogent)-bash-4.1$ python setup.py install
+cd <your_dir>
+git clone https://github.com/Magdoll/Cogent.git
+cd Cogent
+git submodule update --init --recursive
+cd  Complete-Striped-Smith-Waterman-Library/src
+make
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+cd ../../
+python setup.py build
+python setup.py install
 ```
 
 For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
