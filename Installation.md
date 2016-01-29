@@ -23,7 +23,7 @@ Instead of trying to install all of these packages on your own, I *highly recomm
 * [Mash](https://github.com/marbl/Mash/releases), tested on v1.0.2
 
 
-## Installation
+## Installing Cogent
 
 We will first install Anaconda and create a virtualenv under it.
 
@@ -84,3 +84,32 @@ Now you should see that Cogent is installed by typing:
 (anaCogent)-bash-4.1$ run_mash.py --version
 run_mash.py Cogent 1.0
 ```
+
+
+## Installing GMAP and Mash
+
+1. Install [GMAP](http://research-pub.gene.com/gmap/) 
+
+```
+wget http://research-pub.gene.com/gmap/src/gmap-gsnap-2015-12-31.v6.tar.gz
+tar zxvf gmap-gsnap-2015-12-31.v6.tar.gz
+cd gmap-2015-12-31
+./configure --prefix=$HOME
+make
+make install
+```
+
+2. Install [Mash](https://github.com/marbl/Mash/releases)
+
+```
+cd <your_dir>
+wget https://github.com/marbl/Mash/releases/download/v1.0.2/mash-Linux64-v1.0.2.tar.gz
+tar zxvf mash-Linux64-v1.0.2.tar.gz
+alias mash=`<your_dir>/mash`
+```
+
+You should add the `alias` line to your `.bashrc` or `.bash_profile` to avoid having to enter it every time you log in.
+
+
+
+
