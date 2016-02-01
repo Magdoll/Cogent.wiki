@@ -49,6 +49,15 @@ process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.k30.d
 
 This would generate an output log file `test_human.partition.txt` and for each partition (gene family), a subdirectory called `test_human/<partition_number>` which contains the subset of fasta seqeuences belonging to that family. Note that sequences that don't belong to any partition (because it has no similarity with other sequences) will be "unassigned" and noted in the partition log file.
 
+For the example dataset, two partitions are created:
+
+```
+Partition   Size    Members
+0   10  PB.58.29,PB.58.28,PB.58.24,PB.58.34,PB.58.14,PB.58.8,PB.58.4,PB.58.5,PB.58.3,PB.58.1
+2   9   PB.246.8,PB.246.2,PB.246.41,PB.246.6,PB.246.4,PB.246.5,PB.246.15,PB.246.17,PB.246.18
+#unassigned:
+```
+
 
 ## Coding Genome Reconstruction
 
