@@ -43,7 +43,8 @@ The `count_filename` is optional. It is used to keep track of how many FL reads 
 On our example data, the command would be:
 
 ```
-process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.k30.dist test_human
+process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.k30.dist \
+  test_human
 ```
 
 This would generate an output log file `test_human.partition.txt` and for each partition (gene family), a subdirectory called `test_human/<partition_number>` which contains the subset of fasta seqeuences belonging to that family. Note that sequences that don't belong to any partition (because it has no similarity with other sequences) will be "unassigned" and noted in the partition log file.
