@@ -80,6 +80,8 @@ reconstruct_contig.py test_human/0
 reconstruct_contig.py test_human/2
 ```
 
+The output file is `cogent2.fa` which will contain the reconstructed contig(s). Additionally, `in.trimmed.fa.cogent2.gff` is the GMAP alignment of the input fasta to the reconstructed contig(s).
+
 
 
 
