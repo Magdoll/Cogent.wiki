@@ -61,6 +61,29 @@ Partition   Size    Members
 
 ## Coding Genome Reconstruction
 
+Reconstruction for each gene family is an independent process and can be run separately using `reconstruct_contig.py`:
+
+```
+usage: reconstruct_contig.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
+                             [--small_genome] [--version]
+                             dirname
+```
+
+The GMAP parameters are optional. If you happen to have a reference genome (no matter how poor or fragmented), if you specify the GMAP directory and name, after reconstructing the coding genome using the transcript sequences only, the script will additionally align both the input fasta sequence (`in.fa`) and the reconstructed contig (`cogent2.fa`) to the ref genome for your convenience.
+
+By default, `gmapl` is used, which targets genomes of sizes > 3GB. If your genome is smaller, use the `--small_genome` option to revert back to using `gmap`.
+
+For the example dataset, we can run the two Cogent jobs:
+
+```
+reconstruct_contig.py test_human/0
+reconstruct_contig.py test_human/2
+```
+
+
+
+
+
 
 
 
