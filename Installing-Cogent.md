@@ -43,7 +43,7 @@ conda -V
 conda update conda
 ```
 
-(4) Create a virtual environment ([tutorial](http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/)). I will call it `anaCogent`.
+(4) Create a virtual environment ([tutorial](http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/)). I will call it `anaCogent`. Type `y` to agree to the interactive questions.
 ```
 conda create -n anaCogent python=2.7 anaconda
 source activate anaCogent
