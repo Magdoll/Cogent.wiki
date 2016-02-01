@@ -84,6 +84,18 @@ The output file is `cogent2.fa` which contains the reconstructed contig(s). Addi
 
 For the example dataset, partition `0` outputs 1 contig and partition `2` outputs 2 contigs.
 
+To automatically generate the batch commands for each partition, use:
+```
+usage: generate_cmds_for_cogent.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
+                                   [--small_genome]
+                                   dirname
+```
+
+For our example dataset, it would be:
+```
+generate_cmds_for_cogent.py test_human/
+```
+
 
 
 
