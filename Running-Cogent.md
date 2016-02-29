@@ -1,6 +1,15 @@
-Last Updated: 2/1/2016
+Last Updated: 2/29/2016
 
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
+
+
+Assuming you had installed Cogent according to the [installation tutorial], you'll first activate the environment via:
+
+```
+export PATH=$HOME/anaconda2/bin:$PATH
+source activate anaCogent
+
+```
 
 
 ## Family Finding
