@@ -8,8 +8,11 @@ Assuming you had installed Cogent according to the [installation tutorial], you'
 ```
 export PATH=$HOME/anaconda2/bin:$PATH
 source activate anaCogent
-
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
 ```
+
+(you can always put the three `export` statements in `~/.bash_profile` so it is already in your environment when you log in).
 
 
 ## Family Finding
