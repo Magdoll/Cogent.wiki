@@ -18,6 +18,7 @@ Cogent requires several Python libraries:
 * Scipy
 * Networkx
 * [scikit-image](http://scikit-image.org/)
+* Matplotlib
 * Biopython
 * bx-python ([pypi](https://pypi.python.org/pypi/bx-python/0.7.3), [conda](http://anaconda.org/cgat/bx-python))
 * PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](http://conda.anaconda.org/timcera))
