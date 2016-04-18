@@ -1,4 +1,9 @@
-Last Updated: 1/29/2016
+Last Updated: 4/18/2016
+
+* <a href="#conda">option 1: Installing Cogent using Anaconda</a>
+* <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
+* <a href="#gmap">Installing GMAP and Mash</a>
+* <a href="#test">Testing Cogent</a>
 
 
 ## Python Prerequisites
@@ -14,8 +19,9 @@ Cogent requires several Python libraries:
 * PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](http://conda.anaconda.org/timcera))
 * [Complete-Striped-Smith-Waterman-Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
 
-Instead of trying to install all of these packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
+Instead of trying to install all of these packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
 
+If you are going to be working with a lot of other PacBio tools, I recommend using Pitchfork. If you are going to be working only on Iso-Seq downstream analysis it is probably easier to go with Anaconda. Either way, you will still need to install GMAP and Mash.
 
 ## External Software Requirement
 
@@ -23,7 +29,8 @@ Instead of trying to install all of these packages on your own, I **highly recom
 * [Mash](https://github.com/marbl/Mash/releases), tested on v1.0.2
 
 
-## Installing Cogent
+<a name="conda"/>
+## Installing Cogent using Anaconda
 
 We will first install Anaconda and create a virtualenv under it.
 
@@ -85,8 +92,42 @@ Now you should see that Cogent is installed by typing:
 run_mash.py Cogent 1.0
 ```
 
+<a name="pf"/>
+## Installing Cogent using Pitchfork
 
+Please read the [Pitchfork wiki] first to familiarize yourself with its general usage.
+
+First we will clone both the Cogent and the Pitchfork repo.
+
+```
+git clone https://github.com/Magdoll/Cogent.git
+git clone https://github.com/PacificBiosciences/pitchfork
+```
+
+Then we will edit the pitchfork settings so it knows the Cogent repo location as well as other settings. Edit `pitchfork/settings.mk` according to the following template:
+
+```
+PREFIX        = /home/UNIXHOME/etseng/pitchfork_work
+HAVE_PYTHON   = /opt/python-2.7.9/bin/python
+HAVE_OPENBLAS = /mnt/software/o/openblas/0.2.14
+HAVE_BOOST    = /mnt/software/b/boost/1.58
+HAVE_CMAKE    = /mnt/software/c/cmake/3.2.2/bin/cmake
+HAVE_HDF5     = /mnt/software/h/hdf5-tools/1.8.12/centos-6
+
+Cogent_REPO   = /home/UNIXHOME/etseng/GitHub/Cogent
+```
+
+where `Cogent_REPO` is the location of your Cogent repo, `PREFIX` is where your pitchfork workspace will be, and you have the appropriate Python and library link locations. Note that you must have Python 2.7.*, so if your default Python is not that (`which python`), then you must change your `$PATH` variable temporarily so the correct version of Python is invoked. In this example case, it is `export PATH=/opt/python-2.7.9/bin/:$PATH`.
+
+Once the paths are correct, you can install Cogent with:
+```
+make Cogent
+```
+
+<a name="gmap"/>
 ## Installing GMAP and Mash
+
+Regardless of whether you installed Cogent using Pitchfork or Anaconda, you need to install GMAP and Mash following instructions below.
 
 (1) Install [GMAP](http://research-pub.gene.com/gmap/). If you already have GMAP, you can skip this step.
 
@@ -111,6 +152,7 @@ alias mash=`<your_dir>/mash`
 You should add the `alias` line to your `.bashrc` or `.bash_profile` to avoid having to enter it every time you log in.
 
 
+<a name="test"/>
 ## Testing Cogent
 
 Cogent includes a small example for testing. You can run it multiple ways.
@@ -136,4 +178,3 @@ reconstruct_contig.py test_human/2
 ```
 
 Details for what each scripts do are in [[Running Cogent]].
-
