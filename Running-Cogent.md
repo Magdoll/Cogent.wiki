@@ -1,9 +1,9 @@
-Last Updated: 2/29/2016
+Last Updated: 4/18/2016
 
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
 
 
-Assuming you had installed Cogent according to the [installation tutorial], you'll first activate the environment via:
+If you installed Cogent using [Anaconda](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#conda), you'll first activate the environment via:
 
 ```
 export PATH=$HOME/anaconda2/bin:$PATH
@@ -11,6 +11,14 @@ source activate anaCogent
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
 export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
 ```
+
+If you installed Cogent using [Pitchfork](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#pf), you'll first activate the environmnet via:
+
+```
+bash --init-file <pitchfork_workspace>/setup-env.sh
+```
+
+where `<pitchfork_workspace>` is what you specified via `PREFIX=` in `settings.mk`.
 
 (you can always put the three `export` statements in `~/.bash_profile` so it is already in your environment when you log in).
 
