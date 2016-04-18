@@ -5,7 +5,7 @@ Last Updated: 4/18/2016
 * <a href="#gmap">Installing GMAP and Mash</a>
 * <a href="#test">Testing Cogent</a>
 
-Instead of trying to install all of these packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
+Instead of trying to install all of the Python packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
 
 If you are going to be working with a lot of other PacBio tools, I recommend using Pitchfork. If you are going to be working only on Iso-Seq downstream analysis it is probably easier to go with Anaconda. Either way, you will still need to install GMAP and Mash.
 
