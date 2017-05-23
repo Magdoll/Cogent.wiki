@@ -32,6 +32,7 @@ Cogent requires several Python libraries:
 
 
 <a name="conda"/>
+
 ## Installing Cogent using Anaconda
 
 We will first install Anaconda and create a virtualenv under it.
@@ -95,7 +96,9 @@ run_mash.py Cogent 1.0
 ```
 
 <a name="pf"/>
+
 ## Installing Cogent using Pitchfork
+
 
 Please read the [Pitchfork wiki] first to familiarize yourself with its general usage.
 
@@ -155,7 +158,9 @@ You should add the `alias` line to your `.bashrc` or `.bash_profile` to avoid ha
 
 
 <a name="test"/>
+
 ## Testing Cogent
+
 
 Cogent includes a small example for testing. You can run it multiple ways.
 
