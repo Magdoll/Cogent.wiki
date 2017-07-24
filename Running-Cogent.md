@@ -1,5 +1,13 @@
 Last Updated: 07/24/2017
 
+***
+
+* <a name="#findsmall">Running Family Finding for a small dataset</a>
+* <a name="#findbig">Running Family Finding for a big dataset</a>
+* <a name="#recon">Coding Genome Reconstruction</a>
+
+***
+
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
 
 
@@ -90,7 +98,57 @@ Partition   Size    Members
 
 If you have less than 20,000 sequences as input, it is recommended that you use the steps from <a href="#findsmall">Family Finding for small dataset</a> instead.
 
+You will to have [Minimap and Cupcake installed](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake). If you did not, please read the [tutorial](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake) and do so.
 
+It is also recommended that you first learn the ropes of how family finding works with a smaller test set (say, taking the first 1000 sequences from your full dataset) and going through the exercise of running family finding on a small dataset first.
+ 
+Family Finding on a large dataset consists of several steps:
+1. Use minimap to roughly group input data into "bins"
+2. In each "bin", apply the fine-grained, MASH-based family finding for the small dataset above.
+3. Combine the output report from each "bin"
+
+#### Using Minimap to generate bins
+
+
+We need to first rename or symbolic link the input file to `isoseq_flnc.fasta`.
+
+```
+$ ln -s test_human.fa isoseq_flnc.fasta
+$ run_preCluster.py --cpus=20 
+```
+
+When completed, you will see an output directory `preCluster_out/<bins>` and `preCluster.cluster_info.csv`, among several other files.
+
+We will then generate batch commands to run family finding on each bin:
+
+```
+$ generate_batch_cmd_for_Cogent_family_finding.py --cpus=12 --cmd_filename=cmd preCluster.cluster_info.csv preCluster_out test_human
+```
+
+This will generate a bash file `cmd` that has the following:
+
+```
+cd preCluster_out/2
+run_mash.py -k 30 --cpus=20 ...
+process_kmer_to_graph.py ...
+cd preCluster_out/4
+run_mash.py -k 30 --cpus=20  ...
+process_kmer_to_graph.py ...
+```
+
+So every 3 lines is the complete command for processing a bin. You can either run the bash script locally or split them up into smaller chunks and run them in parallel. Note that each chunk will use 20 CPUs because of `--cpus=20`.
+
+When all the jobs are finished, your gene families are now in the directory `test_human/`. It is now safe to delete the preclustering directory if you want:
+
+```
+# remove preclustering stuff, don't need them anymore
+$ rm -rf preCluster_out/
+$ rm -rf preCluster.*
+```
+
+You can now move on to coding genome reconstruction on each family.
+
+<a name="recon"/>
 
 ## Coding Genome Reconstruction
 
@@ -119,7 +177,7 @@ For the example dataset, partition `0` outputs 1 contig and partition `2` output
 
 To automatically generate the batch commands for each partition, use:
 ```
-usage: generate_cmds_for_cogent.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
+usage: generate_batch_cmd_for_Cogent_reconstruction.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
                                    [--small_genome]
                                    dirname
 ```
