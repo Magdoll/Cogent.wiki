@@ -210,14 +210,15 @@ For the example dataset, partition `0` outputs 1 contig and partition `2` output
 
 To automatically generate the batch commands for each partition, use:
 ```
-usage: generate_batch_cmd_for_Cogent_reconstruction.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
+usage: generate_batch_cmd_for_Cogent_reconstruction.py [-h] 
+                                   [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
                                    [--small_genome]
                                    dirname
 ```
 
 For our example dataset, it would be:
 ```
-generate_cmds_for_cogent.py test_human/
+generate_batch_cmd_for_Cogent_reconstruction.py test_human/
 ```
 
 
