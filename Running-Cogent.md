@@ -2,9 +2,9 @@ Last Updated: 07/24/2017
 
 ***
 
-* <a name="#findsmall">Running Family Finding for a small dataset</a>
-* <a name="#findbig">Running Family Finding for a big dataset</a>
-* <a name="#recon">Coding Genome Reconstruction</a>
+* <a href="#findsmall">Running Family Finding for a small dataset</a>
+* <a href="#findbig">Running Family Finding for a big dataset</a>
+* <a href="#recon">Coding Genome Reconstruction</a>
 
 ***
 
