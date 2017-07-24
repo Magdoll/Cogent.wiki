@@ -140,6 +140,27 @@ process_kmer_to_graph.py ...
 
 So every 3 lines is the complete command for processing a bin. You can either run the bash script locally or split them up into smaller chunks and run them in parallel. Note that each chunk will use 20 CPUs because of `--cpus=20`.
 
+You can use this simple bash script below to check that all runs completed:
+```
+#!/bin/bash
+
+counter=0
+for d in preCluster_out/* ; do
+    arr=(${d/\// })
+    FILE=$d/${arr[1]}".partition.txt";
+    if [ ! -f $FILE ]; then
+        echo "$d failed. Please re-run."
+        counter=$((counter+1))
+    fi
+done
+
+if [ $counter -eq 0 ]; then
+    echo "All bins completed! Proceed to reconstruction."
+else
+    echo "Some bins failed. Please re-run them."
+fi
+```
+
 When all the jobs are finished, your gene families are now in the directory `test_human/`. It is now safe to delete the preclustering directory if you want:
 
 ```
@@ -147,6 +168,16 @@ When all the jobs are finished, your gene families are now in the directory `tes
 $ rm -rf preCluster_out/
 $ rm -rf preCluster.*
 ```
+
+#### Combine the partition output from each bin
+
+Below is a quick way to combine the partition output from different bins:
+
+```
+$ printf "Partition\tSize\tMembers\n" > final.partition.txt
+$ preCluster_out/*/*partition.txt | xargs -n1 -i sed '1d; $d' {} | cat > final.partition.txt
+```
+
 
 You can now move on to coding genome reconstruction on each family.
 
