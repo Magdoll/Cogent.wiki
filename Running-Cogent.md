@@ -175,7 +175,7 @@ Below is a quick way to combine the partition output from different bins:
 
 ```
 $ printf "Partition\tSize\tMembers\n" > final.partition.txt
-$ preCluster_out/*/*partition.txt | xargs -n1 -i sed '1d; $d' {} | cat > final.partition.txt
+$ ls preCluster_out/*/*partition.txt | xargs -n1 -i sed '1d; $d' {} | cat >> final.partition.txt
 ```
 
 
