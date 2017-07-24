@@ -119,6 +119,8 @@ $ run_preCluster.py --cpus=20
 
 When completed, you will see an output directory `preCluster_out/<bins>` and `preCluster.cluster_info.csv`, among several other files.
 
+#### Run Mash-based family finding on all "bins"
+
 We will then generate batch commands to run family finding on each bin:
 
 ```
