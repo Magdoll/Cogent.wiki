@@ -1,4 +1,4 @@
-Last Updated: 4/18/2016
+Last Updated: 07/24/2017
 
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
 
@@ -24,6 +24,12 @@ where `<pitchfork_workspace>` is what you specified via `PREFIX=` in `settings.m
 
 
 ## Family Finding
+
+<a name="findsmall"/>
+
+### Running Family Finding for a small dataset
+
+If you have more than 20,000 sequences as input, it is recommended that you use the steps from <a href="#findbig">Family Finding for large dataset</a> instead.
 
 First, we need to create the k-mer profile of the input and calculate pairwise distances. To do so:
 
@@ -76,6 +82,57 @@ Partition   Size    Members
 0   10  PB.58.29,PB.58.28,PB.58.24,PB.58.34,PB.58.14,PB.58.8,PB.58.4,PB.58.5,PB.58.3,PB.58.1
 2   9   PB.246.8,PB.246.2,PB.246.41,PB.246.6,PB.246.4,PB.246.5,PB.246.15,PB.246.17,PB.246.18
 #unassigned:
+```
+
+<a name="findbig"/>
+
+### Running Family Finding for a large dataset
+
+If you have less than 20,000 sequences as input, it is recommended that you use the steps from <a href="#findsmall">Family Finding for small dataset</a> instead.
+
+In order to run family finding for a large dataset, you need to have [minimap](https://github.com/lh3/minimap) and [Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed. 
+
+Once minimap is compiled, you can add it to `$PATH` variable.
+
+To verify that you have minimap working, make sure that the following works at command line:
+```
+bash-4.1$ minimap
+Usage: minimap [options] <target.fa> [query.fa] [...]
+Options:
+  Indexing:
+    -k INT     k-mer size [15]
+    -w INT     minizer window size [{-k}*2/3]
+    -I NUM     split index for every ~NUM input bases [4G]
+    -d FILE    dump index to FILE []
+    -l         the 1st argument is a index file (overriding -k, -w and -I)
+  Mapping:
+    -f FLOAT   filter out top FLOAT fraction of repetitive minimizers [0.001]
+    -r INT     bandwidth [500]
+    -m FLOAT   merge two chains if FLOAT fraction of minimizers are shared [0.50]
+    -c INT     retain a mapping if it consists of >=INT minimizers [4]
+    -L INT     min matching length [40]
+    -g INT     split a mapping if there is a gap longer than INT [10000]
+    -T INT     SDUST threshold; 0 to disable SDUST [0]
+    -S         skip self and dual mappings
+    -O         drop isolated hits before chaining (EXPERIMENTAL)
+    -P         filtering potential repeats after mapping (EXPERIMENTAL)
+    -x STR     preset (recommended to be applied before other options) []
+               ava10k: -Sw5 -L100 -m0 (PacBio/ONT all-vs-all read mapping)
+  Input/Output:
+    -t INT     number of threads [3]
+    -V         show version number
+
+See minimap.1 for detailed description of the command-line options.
+```
+
+To install Cupcake:
+
+```
+$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+$ cd cDNA_Cupcake
+$ git checkout -b tofu2 tofu2_v14
+$ python setup.py build
+$ python setup.py install
 ```
 
 
