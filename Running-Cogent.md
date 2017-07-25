@@ -161,14 +161,6 @@ else
 fi
 ```
 
-When all the jobs are finished, your gene families are now in the directory `test_human/`. It is now safe to delete the preclustering directory if you want:
-
-```
-# remove preclustering stuff, don't need them anymore
-$ rm -rf preCluster_out/
-$ rm -rf preCluster.*
-```
-
 #### Combine the partition output from each bin
 
 Below is a quick way to combine the partition output from different bins:
@@ -177,6 +169,16 @@ Below is a quick way to combine the partition output from different bins:
 $ printf "Partition\tSize\tMembers\n" > final.partition.txt
 $ ls preCluster_out/*/*partition.txt | xargs -n1 -i sed '1d; $d' {} | cat >> final.partition.txt
 ```
+
+#### Optionally cleaning up
+It is now safe to delete the preclustering directory if you want:
+
+```
+# remove preclustering stuff, don't need them anymore
+$ rm -rf preCluster_out/
+$ rm -rf preCluster.*
+```
+
 
 
 You can now move on to coding genome reconstruction on each family.
