@@ -5,6 +5,7 @@ Last Updated: 07/24/2017
 * <a href="#findsmall">Running Family Finding for a small dataset</a>
 * <a href="#findbig">Running Family Finding for a big dataset</a>
 * <a href="#recon">Coding Genome Reconstruction</a>
+* <a href="#trouble">Troubleshooting failed reconstructions</a>
 
 ***
 
@@ -223,11 +224,43 @@ For our example dataset, it would be:
 generate_batch_cmd_for_Cogent_reconstruction.py test_human/
 ```
 
+<a name="trouble"/>
 
+## Troubleshooting failed reconstructions
 
+### Finding failed reconstruction jobs
 
+Each completed reconstruction job must have a `cogent2.fa`, which is the output. You can modify the following bash script (just replace `test_human` with your directory name) to identify failed jobs.
 
+```
+#!/bin/bash
 
+counter=0
+DIRNAME='test_human'
 
+for d in $DIRNAME/* ; do
+    FILE=$d/cogent2.fa
+    if [ ! -f $FILE ]; then
+        echo "$d failed. Please re-run."
+        counter=$((counter+1))
+    fi
+done
+
+if [ $counter -eq 0 ]; then
+    echo "All jobs completed! Proceed to reconstruction."
+else
+    echo "Some jobs failed. Please re-run them."
+fi
+```
+
+For jobs that failed, here is a potential fix. **The most common reason a reconstruction job failed is due to undetected cycles in the graph**. Turning on the slower but more accurate cycle detecter (`--nx_cycle_detection`) or using a larger kmer (`-k`) usually helps. For example, you could try the following until the job completes:
+
+```
+$ cd <a_failed_job_directory>
+$ reconstruct_contig.py --nx_cycle_detection -k 40 .   # still failed, try bigger k
+$ reconstruct_contig.py --nx_cycle_detection -k 50 .   # still failed, try bigger k
+$ reconstruct_contig.py --nx_cycle_detection -k 60 .   # success
+```
+A bigger k-mer can mean slightly worse reconstruction (the most direct result is producing more contigs), but it's better than having no output.
 
  
