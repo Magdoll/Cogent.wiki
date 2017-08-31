@@ -6,4 +6,5 @@ An example is how Cogent was used to compare against the spinach genome assembly
 
 ![](https://github.com/Magdoll/image/blob/master/Cogent/Cogent_spinach_table_half.png)
 
+For each category, there are several possible interpretations. We will discuss them later after running through the tutorial first.
 
