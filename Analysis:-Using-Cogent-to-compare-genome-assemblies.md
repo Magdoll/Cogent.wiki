@@ -27,10 +27,10 @@ The output `cmd` file will consist of a series of GMAP commands that you can exe
 When you are done, in every Cogent directory, you should see the following files:
 
 ```
-$ ls -lh pig/13722_0
 cogent2.fa.pig.gff
 in.trimmed.fa.pig.gff
 ```
+
 
 
 
