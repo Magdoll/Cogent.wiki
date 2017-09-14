@@ -60,7 +60,7 @@ To speed up the process, step (2) and (3) can be parallelized as indicated by `c
 Using the [example fasta file](https://github.com/Magdoll/Cogent/blob/master/test_data/test_human.fa), the command is:
 
 ```
-run_mash.py -k 30 test_human.fa
+run_mash.py -k 30 --cpus=12 test_human.fa
 ```
 
 
