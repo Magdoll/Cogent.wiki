@@ -16,8 +16,9 @@ And you would like to:
 
 You will need the following files:
 1. Iso-Seq output (HQ isoform sequences). This file is usually called `hq_isoforms.fasta`.
-2. Cogent family finding output file. This would be called `test_human.partition.txt` in the tutorial.
-3. Cogent reconstruction output. If you followed the [tutorial](https://github.com/Magdoll/Cogent/wiki/Running-Cogent), and say the directory is `test_human/`, then the output files are `test_human/*/cogent2.renamed.fasta`.
+2. Iso-Seq output of `cluster_report.csv`. This is optional. If you have this file, you will be able to get the abundance information for the collapsed isoforms at the end of this tutorial.
+3. Cogent family finding output file. This would be called `test_human.partition.txt` in the tutorial.
+4. Cogent reconstruction output. If you followed the [tutorial](https://github.com/Magdoll/Cogent/wiki/Running-Cogent), and say the directory is `test_human/`, then the output files are `test_human/*/cogent2.renamed.fasta`.
 
 
 ## Creating the "fake genome" 
