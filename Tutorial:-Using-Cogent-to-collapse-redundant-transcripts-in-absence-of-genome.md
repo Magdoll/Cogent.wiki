@@ -56,6 +56,23 @@ $ gmap -D . -d fake_genome -f samse -n 0 -t 30 \
    hq_isoforms.fasta.sam.log
 ```
 
+We will then follow the [collapse tutorial from Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step). You will need to install the Cupcake repo at this point!
+
+```
+$ sort -k 3,3 -k 4,4n hq_isoforms.fasta.sam > hq_isoforms.fasta.sorted.sam
+$ collapse_isoforms_by_sam.py --input hq_isoforms.fasta -s hq_isoforms.fasta.sorted.sam \
+           -c 0.95 -i 0.85 --dun-merge-5-shorter \
+           -o hq_isoforms.fasta.no5merge
+
+$ get_abundance_post_collapse.py hq_isoforms.fasta.no5merge.collapsed cluster_report.csv
+$ filter_away_subset.py hq_isoforms.fasta.no5merge.collapsed
+``` 
+
+The output will be `hq_isoforms.fasta.no5merge.collapsed.filtered.*` which have been collapsed into unique isoforms.
+
+You can then follow up with [rarefaction analysis](https://github.com/Magdoll/cDNA_Cupcake/wiki/Annotation-and-Rarefaction-Wiki) using the collapsed output as well.
+
+
 
 
 
