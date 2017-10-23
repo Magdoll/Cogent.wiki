@@ -1,4 +1,4 @@
-Last Updated: 07/24/2017
+Last Updated: 10/23/2017
 
 * <a href="#conda">option 1: Installing Cogent using Anaconda</a>
 * <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
@@ -230,9 +230,10 @@ Or, running it as you would on a real sample, by executing several independent s
 ```
 cd <cogent_directory>/test_data
 run_mash.py test_human.fa 
-process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.s1000k30.dist test_human
-reconstruct_contig.py test_human/0
-reconstruct_contig.py test_human/2
+process_kmer_to_graph.py -c test_human.weights test_human.fa \
+   test_human.fa.s1000k30.dist test_human test_human
+reconstruct_contig.py test_human/test_human_0
+reconstruct_contig.py test_human/test_human_2
 ```
 
 Details for what each scripts do are in [[Running Cogent]].
