@@ -1,4 +1,4 @@
-Last Updated: 09/18/2017
+Last Updated: 03/09/2018
 
 This tutorial describes the use case for when:
 
@@ -47,6 +47,17 @@ $ cat ../test_human/*/cogent2.renamed.fasta ../unassigned.fasta > cogent.fake_ge
 
 
 ## Collapsing redundant isoforms
+
+We need to first create a SAM alignment. This can be done either with Minimap2 (faster, may be more sensitive but slightly less precise) or GMAP (slower, may be more precise). For more info on parameter choices, see [this tutorial on GMAP, minimap2, STAR, and BLAT](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT).
+
+Here is an example using minimap2:
+
+```
+$ minimap2 -ax splice -t 30 -uf --secondary=no \
+  cogent.fake_genome.fasta hq_isoforms.fasta > \
+   hq_isoforms.fasta.sam
+```
+
 
 We will build the GMAP index and run GMAP alignment, followed by the collapse script.
 
