@@ -59,7 +59,7 @@ $ minimap2 -ax splice -t 30 -uf --secondary=no \
 ```
 
 
-We will build the GMAP index and run GMAP alignment, followed by the collapse script.
+Or you can use GMAP instead of minimap2: 
 
 ```
 $ gmap_build -D . -d fake_genome cogent.fake_genome.fasta
