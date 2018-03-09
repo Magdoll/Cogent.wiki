@@ -4,7 +4,7 @@ Last Updated: 03/09/2018
 * <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
 * <a href="#cupcake">Installing Cupcake (optional)</a>
-* <a href="#test">Testing Cogent</a>
+* <a href="#test">Testinggi Cogent</a>
 
 Instead of trying to install all of the Python packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
 
@@ -80,6 +80,7 @@ conda install -c http://conda.anaconda.org/timcera pulp
 cd <your_dir>
 git clone https://github.com/Magdoll/Cogent.git
 cd Cogent
+git checkout tags/v3.1
 git submodule update --init --recursive
 cd  Complete-Striped-Smith-Waterman-Library/src
 make
@@ -109,6 +110,9 @@ First, we will clone both the Cogent and the Pitchfork repo.
 
 ```
 git clone https://github.com/Magdoll/Cogent.git
+cd Cogent
+git checkout tags/v3.1
+cd ../
 git clone https://github.com/PacificBiosciences/pitchfork
 ```
 
