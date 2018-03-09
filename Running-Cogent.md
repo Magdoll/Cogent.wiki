@@ -1,4 +1,4 @@
-Last Updated: 09/14/2017
+Last Updated: 03/09/2018
 
 ***
 
@@ -99,16 +99,16 @@ Partition   Size    Members
 
 If you have less than 20,000 sequences as input, it is recommended that you use the steps from <a href="#findsmall">Family Finding for small dataset</a> instead.
 
-You will to have [Minimap and Cupcake installed](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake). If you did not, please read the [tutorial](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake) and do so.
+You will to have [Minimap2 and Cupcake installed](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake). If you did not, please read the [tutorial](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#cupcake) and do so.
 
 It is also recommended that you first learn the ropes of how family finding works with a smaller test set (say, taking the first 1000 sequences from your full dataset) and going through the exercise of running family finding on a small dataset first.
  
 Family Finding on a large dataset consists of several steps:
-1. Use minimap to roughly group input data into "bins"
+1. Use minimap2 to roughly group input data into "bins"
 2. In each "bin", apply the fine-grained, MASH-based family finding for the small dataset above.
 3. Combine the output report from each "bin"
 
-#### Using Minimap to generate bins
+#### Using Minimap2 to generate bins
 
 
 We need to first rename or symbolic link the input file to `isoseq_flnc.fasta`.
