@@ -133,6 +133,7 @@ make Cogent
 ```
 
 <a name="gmap"/>
+
 ## Installing Minimap2 and Mash
 
 Regardless of whether you installed Cogent using Pitchfork or Anaconda, you need to install GMAP and Mash following instructions below.
