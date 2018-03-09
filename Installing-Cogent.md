@@ -1,9 +1,9 @@
-Last Updated: 02/21/2018
+Last Updated: 03/09/2018
 
 * <a href="#conda">option 1: Installing Cogent using Anaconda</a>
 * <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
-* <a href="#gmap">Installing GMAP and Mash</a>
-* <a href="#cupcake">Installing Minimap2 and Cupcake (optional)</a>
+* <a href="#gmap">Installing Minimap2 and Mash</a>
+* <a href="#cupcake">Installing Cupcake (optional)</a>
 * <a href="#test">Testing Cogent</a>
 
 Instead of trying to install all of the Python packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
@@ -28,7 +28,9 @@ Cogent requires several Python libraries:
 
 ## External Software Requirement
 
-* [GMAP](http://research-pub.gene.com/gmap/)
+(GMAP has been replaced by minimap2. No longer required!) 
+
+* [Minimap2](https://github.com/lh3/minimap2), tested on v2.7-r654
 * [Mash](https://github.com/marbl/Mash/releases), tested on v1.0.2
 
 
@@ -93,7 +95,7 @@ For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_p
 Now you should see that Cogent is installed by typing:
 ```
 (anaCogent)-bash-4.1$ run_mash.py --version
-run_mash.py Cogent 1.0
+run_mash.py Cogent 3.1
 ```
 
 <a name="pf"/>
@@ -103,7 +105,7 @@ run_mash.py Cogent 1.0
 
 Please read the [Pitchfork wiki] first to familiarize yourself with its general usage.
 
-First we will clone both the Cogent and the Pitchfork repo.
+First, we will clone both the Cogent and the Pitchfork repo.
 
 ```
 git clone https://github.com/Magdoll/Cogent.git
@@ -131,20 +133,20 @@ make Cogent
 ```
 
 <a name="gmap"/>
-## Installing GMAP and Mash
+## Installing Minimap2 and Mash
 
 Regardless of whether you installed Cogent using Pitchfork or Anaconda, you need to install GMAP and Mash following instructions below.
 
-(1) Install [GMAP](http://research-pub.gene.com/gmap/). If you already have GMAP, you can skip this step.
+(1) GMAP is now replaced by [minimap2](https://github.com/lh3/minimap2) and minimap2 is now required. 
 
+Once minimap2 is compiled, you can add it to `$PATH` variable.
+
+To verify that you have minimap2 working, make sure that the following works at command line:
 ```
-wget http://research-pub.gene.com/gmap/src/gmap-gsnap-2015-12-31.v6.tar.gz
-tar zxvf gmap-gsnap-2015-12-31.v6.tar.gz
-cd gmap-2015-12-31
-./configure --prefix=$HOME
-make
-make install
+bash-4.1$ minimap2 --version
+2.7-r654
 ```
+
 
 (2) Install [Mash](https://github.com/marbl/Mash/releases). Here we download the pre-compiled binary and alias it.
 
@@ -159,17 +161,9 @@ You should add the `alias` line to your `.bashrc` or `.bash_profile` to avoid ha
 
 <a name="cupcake"/>
 
-## Installing Minimap2 and Cupcake
+## Installing  Cupcake
 
-In order to run family finding for a large dataset, you need to have [minimap2](https://github.com/lh3/minimap2) and [Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed. 
-
-Once minimap2 is compiled, you can add it to `$PATH` variable.
-
-To verify that you have minimap2 working, make sure that the following works at command line:
-```
-bash-4.1$ minimap2 --version
-2.7-r654
-```
+In order to run family finding for a large dataset, you need to have [minimap2](https://github.com/lh3/minimap2) and [Cupcake](https://github.com/Magdoll/cDNA_Cupcake) installed. You should already have minimap2 installed since it is a pre-requisite.
 
 To install Cupcake:
 
