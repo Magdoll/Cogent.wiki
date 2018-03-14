@@ -1,4 +1,4 @@
-Last Updated: 03/09/2018
+Last Updated: 03/14/2018
 
 ***
 
@@ -78,7 +78,7 @@ The `count_filename` is optional. It is used to keep track of how many FL reads 
 On our example data, the command would be:
 
 ```
-process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.k30.dist \
+process_kmer_to_graph.py -c test_human.weights test_human.fa test_human.fa.s1000k30.dist \
   test_human/ human
 ```
 
@@ -191,37 +191,36 @@ You can now move on to coding genome reconstruction on each family.
 Reconstruction for each gene family is an independent process and can be run separately using `reconstruct_contig.py`:
 
 ```
-usage: reconstruct_contig.py [-h] [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
-                             [--small_genome] [--version]
+usage: reconstruct_contig.py [-h] [-k KMER_SIZE]
+                             [-p OUTPUT_PREFIX] [-G GENOME_FASTA_MMI]
+                             [-S SPECIES_NAME]
                              dirname
 ```
 
-The GMAP parameters are optional. If you happen to have a reference genome (no matter how poor or fragmented), if you specify the GMAP directory and name, after reconstructing the coding genome using the transcript sequences only, the script will additionally align both the input fasta sequence (`in.fa`) and the reconstructed contig (`cogent2.fa`) to the ref genome for your convenience.
+The `-G GENOME_FASTA_MMI` and `-S SPECIES_NAME` is optional. If you happen to have a reference genome (no matter how poor or fragmented), if you specify the reference genome fasta (or `.mmi` file if you already ran index building for minimap2), after reconstructing the coding genome using the transcript sequences only, the script will additionally align both the input fasta sequence (`in.fa`) and the reconstructed contig (`cogent2.fa`) to the ref genome using minimap2.
 
-By default, `gmapl` is used, which targets genomes of sizes > 3GB. If your genome is smaller, use the `--small_genome` option to revert back to using `gmap`.
 
 For the example dataset, we can run the two Cogent jobs:
 
 ```
-reconstruct_contig.py test_human/0
-reconstruct_contig.py test_human/2
+reconstruct_contig.py -G <path_to>/hg38.mmi -S human test_human/human_0/
+reconstruct_contig.py -G <path_to>/hg38.mmi -S human test_human/human_2/
 ```
 
-The output file is `cogent2.fa` which contains the reconstructed contig(s). Additionally, `in.trimmed.fa.cogent2.gff` is the GMAP alignment of the input fasta to the reconstructed contig(s). 
+The output file is `cogent2.fa` which contains the reconstructed contig(s). Additionally, `in.trimmed.fa.human.sam` is the minimap2 alignment of the input fasta to the reconstructed contig(s) and `cogent2.fa.human.sam` is the Cogent reconstructed output mapped to the reference genome.
 
 For the example dataset, partition `0` outputs 1 contig and partition `2` outputs 2 contigs.
 
 To automatically generate the batch commands for each partition, use:
 ```
 usage: generate_batch_cmd_for_Cogent_reconstruction.py [-h] 
-                                   [-D GMAP_DB_PATH] [-d GMAP_SPECIES]
-                                   [--small_genome]
-                                   dirname
+                                  [-G GENOME_FASTA_MMI] [-S SPECIES_NAME]
+                                  dirname
 ```
 
 For our example dataset, it would be:
 ```
-generate_batch_cmd_for_Cogent_reconstruction.py test_human/
+generate_batch_cmd_for_Cogent_reconstruction.py -G <path_to>/hg38.mmi -S human test_human/
 ```
 
 <a name="trouble"/>
