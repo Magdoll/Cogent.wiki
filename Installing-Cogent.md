@@ -1,4 +1,4 @@
-Last Updated: 03/09/2018
+Last Updated: 05/07/2018
 
 * <a href="#conda">option 1: Installing Cogent using Anaconda</a>
 * <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
@@ -80,7 +80,7 @@ conda install -c http://conda.anaconda.org/timcera pulp
 cd <your_dir>
 git clone https://github.com/Magdoll/Cogent.git
 cd Cogent
-git checkout tags/v3.1
+git checkout tags/v3.3
 git submodule update --init --recursive
 cd  Complete-Striped-Smith-Waterman-Library/src
 make
@@ -111,7 +111,7 @@ First, we will clone both the Cogent and the Pitchfork repo.
 ```
 git clone https://github.com/Magdoll/Cogent.git
 cd Cogent
-git checkout tags/v3.1
+git checkout tags/v3.3
 cd ../
 git clone https://github.com/PacificBiosciences/pitchfork
 ```
@@ -175,7 +175,7 @@ To install Cupcake:
 ```
 $ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 $ cd cDNA_Cupcake
-$ git checkout -b tofu2 tofu2_v18
+$ git checkout -b tofu2 tofu2_v21
 $ python setup.py build
 $ python setup.py install
 ```
