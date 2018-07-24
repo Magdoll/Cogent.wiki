@@ -1,14 +1,9 @@
-Last Updated: 05/07/2018
+Last Updated: 07/24/2018
 
-* <a href="#conda">option 1: Installing Cogent using Anaconda</a>
-* <a href="#pf">option 2: Installing Cogent using Pitchfork</a>
+* <a href="#conda">Installing Cogent using Anaconda</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
 * <a href="#cupcake">Installing Cupcake (optional)</a>
 * <a href="#test">Testing Cogent</a>
-
-Instead of trying to install all of the Python packages on your own, I **highly recommend** that you use a package manager like [Anaconda](http://docs.continuum.io/anaconda/install) or use PacBio's [Pitchfork](https://github.com/PacificBiosciences/pitchfork/wiki) and create a virtualenv to host the dependencies and Cogent itself. The installation tutorial below will walk you through the steps.
-
-If you are going to be working with a lot of other PacBio tools, I recommend using Pitchfork. If you are going to be working only on Iso-Seq downstream analysis it is probably easier to go with Anaconda. Either way, you will still need to install GMAP and Mash.
 
 
 ## Python Prerequisites
@@ -99,50 +94,14 @@ Now you should see that Cogent is installed by typing:
 run_mash.py Cogent 3.1
 ```
 
-<a name="pf"/>
-
-## Installing Cogent using Pitchfork
-
-
-Please read the [Pitchfork wiki] first to familiarize yourself with its general usage.
-
-First, we will clone both the Cogent and the Pitchfork repo.
-
-```
-git clone https://github.com/Magdoll/Cogent.git
-cd Cogent
-git checkout tags/v3.3
-cd ../
-git clone https://github.com/PacificBiosciences/pitchfork
-```
-
-Then we will edit the pitchfork settings so it knows the Cogent repo location as well as other settings. Edit `pitchfork/settings.mk` according to the following template:
-
-```
-PREFIX        = /home/UNIXHOME/etseng/pitchfork_work
-HAVE_PYTHON   = /opt/python-2.7.9/bin/python
-HAVE_OPENBLAS = /mnt/software/o/openblas/0.2.14
-HAVE_BOOST    = /mnt/software/b/boost/1.58
-HAVE_CMAKE    = /mnt/software/c/cmake/3.2.2/bin/cmake
-HAVE_HDF5     = /mnt/software/h/hdf5-tools/1.8.12/centos-6
-
-Cogent_REPO   = /home/UNIXHOME/etseng/GitHub/Cogent
-```
-
-where `Cogent_REPO` is the location of your Cogent repo, `PREFIX` is where your pitchfork workspace will be, and you have the appropriate Python and library link locations. Note that you must have Python 2.7.*, so if your default Python is not that (`which python`), then you must change your `$PATH` variable temporarily so the correct version of Python is invoked. In this example case, it is `export PATH=/opt/python-2.7.9/bin/:$PATH`.
-
-Once the paths are correct, you can install Cogent with:
-```
-make Cogent
-```
 
 <a name="gmap"/>
 
 ## Installing Minimap2 and Mash
 
-Regardless of whether you installed Cogent using Pitchfork or Anaconda, you need to install GMAP and Mash following instructions below.
+You need to install minimap2 and Mash following instructions below.
 
-(1) GMAP is now replaced by [minimap2](https://github.com/lh3/minimap2) and minimap2 is now required. 
+(1) Install [minimap2](https://github.com/lh3/minimap2). 
 
 Once minimap2 is compiled, you can add it to `$PATH` variable.
 
