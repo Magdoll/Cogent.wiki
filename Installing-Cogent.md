@@ -1,4 +1,4 @@
-Last Updated: 07/24/2018
+Last Updated: 10/05/2018
 
 * <a href="#conda">Installing Cogent using Anaconda</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
@@ -17,7 +17,7 @@ Cogent requires several Python libraries:
 * Matplotlib
 * Biopython
 * bx-python ([pypi](https://pypi.python.org/pypi/bx-python/0.7.3), [conda](http://anaconda.org/cgat/bx-python))
-* PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](http://conda.anaconda.org/timcera))
+* PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](https://anaconda.org/conda-forge/pulp))
 * [Complete-Striped-Smith-Waterman-Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
 
 
@@ -67,7 +67,7 @@ Once you have activated the virtualenv, you should see your prompt changing to s
 ```
 conda install -n anaCogent biopython
 conda install -n anaCogent -c http://conda.anaconda.org/cgat bx-python
-conda install -c http://conda.anaconda.org/timcera pulp
+conda install -n anaCogent -c conda-forge pulp
 ```
 
 (5) Clone Cogent and install it
