@@ -5,7 +5,7 @@ Last Updated: 09/20/2019
 * <a href="#findsmall">Running Family Finding for a small dataset</a>
 * <a href="#findbig">Running Family Finding for a big dataset</a>
 * <a href="#recon">Coding Genome Reconstruction</a>
-* <a href="#blast>(Optional) Running BLASTN against non-redundant database</a>
+* <a href="#blast">(Optional) Running BLASTN against non-redundant database</a>
 * <a href="#trouble">Troubleshooting failed reconstructions</a>
 
 ***
