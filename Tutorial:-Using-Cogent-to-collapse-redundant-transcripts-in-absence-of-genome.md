@@ -48,7 +48,7 @@ $ cat ../test_human/*/cogent2.renamed.fasta ../unassigned.fasta > cogent.fake_ge
 
 ## Collapsing redundant isoforms
 
-We need to first create a SAM alignment. This can be done either with Minimap2 (faster, may be more sensitive but slightly less precise) or GMAP (slower, may be more precise). For more info on parameter choices, see [this tutorial on GMAP, minimap2, STAR, and BLAT](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-GMAP,-STAR,-BLAT).
+We need to first create a SAM alignment. This can be done either with Minimap2 (faster, may be more sensitive but slightly less precise) or GMAP (slower, may be more precise). For more info on parameter choices, see [this tutorial on minimap2, deSALT, GMAP, STAR, BLAT](https://github.com/Magdoll/cDNA_Cupcake/wiki/Best-practice-for-aligning-Iso-Seq-to-reference-genome:-minimap2,-deSALT,-GMAP,-STAR,-BLAT).
 
 Here is an example using minimap2:
 
