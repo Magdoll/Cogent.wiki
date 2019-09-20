@@ -11,7 +11,15 @@ Last Updated: 09/20/2019
 
 ***
 
+<a name="best"/>
 
+# How to use Cogent? Best Practice Guide
+
+![](https://raw.githubusercontent.com/Magdoll/images_public/master/Cogent_figures/Cogent_workflow.png)
+
+<a name="use"/>
+
+# How to run Cogent
 
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
 
