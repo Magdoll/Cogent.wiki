@@ -1,4 +1,4 @@
-Last Updated: 03/14/2018
+Last Updated: 09/20/2019
 
 ***
 
@@ -219,7 +219,43 @@ usage: generate_batch_cmd_for_Cogent_reconstruction.py [-h]
 
 For our example dataset, it would be:
 ```
-generate_batch_cmd_for_Cogent_reconstruction.py -G <path_to>/hg38.mmi -S human test_human/
+generate_batch_cmd_for_Cogent_reconstruction.py \
+    -G <path_to>/hg38.mmi \
+    -S human test_human/
+```
+
+This generates a command file where each line is a single reconstruction job that you can parallelize:
+
+```
+reconstruct_contig.py test_human/human_0 -p human_0 -S human 
+reconstruct_contig.py test_human/human_1 -p human_1 -S human  
+reconstruct_contig.py test_human/human_2 -p human_2 -S human  
+```
+
+## (Optional) Running BLASTN against non-redundant database
+
+It can be helpful to run the input files (`in.fa` in each Cogent directory) against the NCBI non-redundant database to see if certain Iso-Seq transcripts that don't map to the reference genome are supported by orthogonal evidence. Sometimes, you might find that unmapped Iso-Seq transcripts are actually bacterial or viral transcripts!
+
+Cogent provides a helper script [run_blast.sh](https://github.com/Magdoll/Cogent/blob/master/Cogent/helper_scripts/run_blast.sh). You will need to modify this script to point to your local NR database.
+
+```
+#!/bin/bash
+
+INPUT=$1   # the input should be <cogent_dir>/in.fa or <cogent_dir>/in.trimmed.fae
+DB=<path_to>/ncbi/nt
+OUTPUT=${INPUT}.blastn
+
+blastn -task megablast -db ${DB} -query ${INPUT} \
+       -evalue 0.1 -num_alignments 1 -parse_deflines \
+        -outfmt '7 qaccver saccver stitle pident length \
+         mismatch gapopen qstart qend sstart send evalue bitscore' \
+       -num_threads 12 >${OUTPUT}
+```
+
+You can use the following linux command to generate batch command to run BLASTN for each Cogent directory:
+
+```
+ls -1d test_human/*|xargs -n1 -i echo "bash run_blast.sh {}/in.fa" 
 ```
 
 <a name="trouble"/>
