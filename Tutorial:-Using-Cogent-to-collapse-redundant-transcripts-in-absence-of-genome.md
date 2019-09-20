@@ -32,7 +32,7 @@ Use the commands below to extract just the unassigned sequences. You will need `
 ```
 $ export PATH=$PATH:<path_to_Cupcake>/sequence
 $ tail -n 1 test_human.partition.txt | tr ',' '\n'  > unassigned.list
-$ get_seqs_from_list.py hq_isoforms.fasta unassigned.list > unassigned.fasta
+$ get_seqs_from_list.py hq_transcripts.fasta unassigned.list > unassigned.fasta
 ```
 
 ### Concatenate unassigned with Cogent contigs
@@ -54,8 +54,8 @@ Here is an example using minimap2:
 
 ```
 $ minimap2 -ax splice -t 30 -uf --secondary=no \
-  cogent.fake_genome.fasta hq_isoforms.fasta > \
-   hq_isoforms.fasta.sam
+  cogent.fake_genome.fasta hq_transcripts.fasta > \
+   hq_transcripts.fasta.sam
 ```
 
 
@@ -64,8 +64,8 @@ Or you can use GMAP instead of minimap2:
 ```
 $ gmap_build -D . -d fake_genome cogent.fake_genome.fasta
 $ gmap -D . -d fake_genome -f samse -n 0 -t 30 \
-   hq_isoforms.fasta > hq_isoforms.fasta.sam 2> \
-   hq_isoforms.fasta.sam.log
+   hq_transcripts.fasta > hq_transcripts.fasta.sam 2> \
+   hq_transcripts.fasta.sam.log
 ```
 
 We will then follow the [collapse tutorial from Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step). You will need to install the Cupcake repo at this point!
