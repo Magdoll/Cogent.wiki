@@ -5,6 +5,7 @@ Last Updated: 09/20/2019
 * <a href="#findsmall">Running Family Finding for a small dataset</a>
 * <a href="#findbig">Running Family Finding for a big dataset</a>
 * <a href="#recon">Coding Genome Reconstruction</a>
+* <a href="#blast>(Optional) Running BLASTN against non-redundant database</a>
 * <a href="#trouble">Troubleshooting failed reconstructions</a>
 
 ***
@@ -231,6 +232,8 @@ reconstruct_contig.py test_human/human_0 -p human_0 -S human
 reconstruct_contig.py test_human/human_1 -p human_1 -S human  
 reconstruct_contig.py test_human/human_2 -p human_2 -S human  
 ```
+
+<a name="blast"/>
 
 ## (Optional) Running BLASTN against non-redundant database
 
