@@ -1,14 +1,17 @@
 Last Updated: 09/20/2019
 
 ***
-
-* <a href="#findsmall">Running Family Finding for a small dataset</a>
-* <a href="#findbig">Running Family Finding for a big dataset</a>
-* <a href="#recon">Coding Genome Reconstruction</a>
-* <a href="#blast">(Optional) Running BLASTN against non-redundant database</a>
-* <a href="#trouble">Troubleshooting failed reconstructions</a>
+* <a href="#best">How to use Cogent? Best Practice Guide</a>
+* <a href="#use">How to run Cogent</a>
+    * <a href="#findsmall">Running Family Finding for a small dataset</a>
+    * <a href="#findbig">Running Family Finding for a big dataset</a>
+    * <a href="#recon">Coding Genome Reconstruction</a>
+    * <a href="#blast">(Optional) Running BLASTN against non-redundant database</a>
+    * <a href="#trouble">Troubleshooting failed reconstructions</a>
 
 ***
+
+
 
 Cogent consists of two parts: **family finding** and **coding genome reconstruction**. Family finding takes an input fasta file and partitions it into gene families based on k-mer similarity. Then, for each partition (gene family), coding region reconstruction is individually done.
 
@@ -21,16 +24,6 @@ source activate anaCogent
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
 export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
 ```
-
-If you installed Cogent using [Pitchfork](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#pf), you'll first activate the environmnet via:
-
-```
-bash --init-file <pitchfork_workspace>/setup-env.sh
-```
-
-where `<pitchfork_workspace>` is what you specified via `PREFIX=` in `settings.mk`.
-
-(you can always put the three `export` statements in `~/.bash_profile` so it is already in your environment when you log in).
 
 
 ## Family Finding
