@@ -2,6 +2,7 @@ Last Updated: 09/20/2019
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
+    * <a href="#bad">Working with unmapped or badly-mapped Iso-Seq transcripts only</a> 
 * <a href="#use">How to run Cogent</a>
     * <a href="#findsmall">Running Family Finding for a small dataset</a>
     * <a href="#findbig">Running Family Finding for a big dataset</a>
@@ -15,7 +16,18 @@ Last Updated: 09/20/2019
 
 # How to use Cogent? Best Practice Guide
 
+Cogent is a supplement to the lack of a complete reference genome. If all your Iso-Seq transcripts map well back to the reference genome, you don't need Cogent! So, let's only work on the unmapped and badly-mapped transcripts by retrieving them from the result of genome mapping. 
+
 ![](https://raw.githubusercontent.com/Magdoll/images_public/master/Cogent_figures/Cogent_workflow.png)
+
+<a name="bad"/>
+
+### Working with unmapped or badly-mapped Iso-Seq transcripts only
+
+Whether you are using [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) or [TAMA](https://github.com/GenomeRIK/tama), you should be able to pull out unmapped or badly-mapped Iso-Seq transcripts to serve as input to Cogent.
+
+Below we will show an example of running the [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) script and fishing out just the unmapped and badly-mapped transcripts.
+
 
 <a name="use"/>
 
