@@ -244,7 +244,7 @@ Cogent provides a helper script [run_blast.sh](https://github.com/Magdoll/Cogent
 ```
 #!/bin/bash
 
-INPUT=$1   # the input should be <cogent_dir>/in.fa or <cogent_dir>/in.trimmed.fae
+INPUT=$1   # input should be <cogent_dir>/in.fa or <cogent_dir>/in.trimmed.fa
 DB=<path_to>/ncbi/nt
 OUTPUT=${INPUT}.blastn
 
