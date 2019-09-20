@@ -1,4 +1,4 @@
-Last Updated: 03/09/2018
+Last Updated: 09/20/2019
 
 This tutorial describes the use case for when:
 
@@ -15,7 +15,7 @@ And you would like to:
 ## Prerequisite
 
 You will need the following files:
-1. Iso-Seq output (HQ isoform sequences). This file is usually called `hq_isoforms.fasta`.
+1. Iso-Seq output (HQ isoform sequences). This file is usually called `hq_transcripts.fasta`.
 2. Iso-Seq output of `cluster_report.csv`. This is optional. If you have this file, you will be able to get the abundance information for the collapsed isoforms at the end of this tutorial.
 3. Cogent family finding output file. This would be called `test_human.partition.txt` in the tutorial.
 4. Cogent reconstruction output. If you followed the [tutorial](https://github.com/Magdoll/Cogent/wiki/Running-Cogent), and say the directory is `test_human/`, then the output files are `test_human/*/cogent2.renamed.fasta`.
