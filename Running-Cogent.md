@@ -1,4 +1,4 @@
-Last Updated: 09/20/2019
+Last Updated: 09/23/2019
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
@@ -27,6 +27,24 @@ Cogent is a supplement to the lack of a complete reference genome. If all your I
 Whether you are using [Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) or [TAMA](https://github.com/GenomeRIK/tama), you should be able to pull out unmapped or badly-mapped Iso-Seq transcripts to serve as input to Cogent.
 
 Below we will show an example of running the [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step) script and fishing out just the unmapped and badly-mapped transcripts.
+
+First, we run collapse script using 99% coverage and 95% identity - any transcript that is unmapped or mapped with coverage or identity below threshold will be filtered.
+
+```
+minimap2 -ax splice -t 30 -uf --secondary=no [genome].fasta hq.fasta > hq.fasta.sam
+sort -k 3,3 -k 4,4n hq.fasta.sam > hq.fasta.sorted.sam
+collapse_isoforms_by_sam.py --input hq.fasta -s hq.fasta.sorted.sam \
+    -c 0.99 -i 0.95 -o hq.5merge
+```
+
+Now we will use the script [get_bad_or_unmapped_hq.py](https://github.com/Magdoll/Cogent/blob/master/Cogent/helper_scripts/get_bad_or_unmapped_hq.py) to fish out the unmapped or badly mapped transcripts.
+
+```
+python <path_to_Cogent>/get_bad_or_unmapped_hq.py \
+       hq.fasta hq.5merge
+```
+
+The output fasta is `hq.5merge.badmapped.fasta`. This will be the input file to Cogent in the following sections.
 
 
 <a name="use"/>
@@ -273,6 +291,9 @@ You can use the following linux command to generate batch command to run BLASTN 
 ```
 ls -1d test_human/*|xargs -n1 -i echo "bash run_blast.sh {}/in.fa" 
 ```
+
+The BLASTN output will be named `in.fa.blastn` in each Cogent directory.
+
 
 <a name="trouble"/>
 
