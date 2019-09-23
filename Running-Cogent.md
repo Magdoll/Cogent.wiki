@@ -9,6 +9,7 @@ Last Updated: 09/23/2019
     * <a href="#recon">Coding Genome Reconstruction</a>
     * <a href="#blast">(Optional) Running BLASTN against non-redundant database</a>
     * <a href="#trouble">Troubleshooting failed reconstructions</a>
+    * <a href="#tally">Tallying Cogent reconstruction results</a>
 
 ***
 
@@ -335,3 +336,19 @@ $ reconstruct_contig.py --nx_cycle_detection -k 60 .   # success
 A bigger k-mer can mean slightly worse reconstruction (the most direct result is producing more contigs), but it's better than having no output.
 
  
+<a name="tally"/>
+
+## Tallying Cogent Reconstruction Results
+
+After all Cogent reconstruction jobs are completed, use the helper script [tally_Cogent_contigs_per_family.py](https://github.com/Magdoll/Cogent/blob/master/Cogent/helper_scripts/tally_Cogent_contigs_per_family.py) to get a summary.
+
+```
+python <path_to>/helper_scripts/tally_Cogent_contigs_per_family.py \
+  test_human/ hg38 human_output
+  --blastn in.fa.blastn
+```
+
+The summary output file `human_output.family_summary.txt` contains the following:
+
+1. gene_family - Cogent directory name
+2. 
