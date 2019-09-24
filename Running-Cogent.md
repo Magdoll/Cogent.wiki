@@ -9,7 +9,7 @@ Last Updated: 09/23/2019
     * <a href="#recon">Coding Genome Reconstruction</a>
     * <a href="#blast">(Optional) Running BLASTN against non-redundant database</a>
     * <a href="#trouble">Troubleshooting failed reconstructions</a>
-    * <a href="#tally">Tallying Cogent reconstruction results</a>
+* <a href="#tally">Tallying Cogent reconstruction results</a>
 
 ***
 
@@ -350,5 +350,13 @@ python <path_to>/helper_scripts/tally_Cogent_contigs_per_family.py \
 
 The summary output file `human_output.family_summary.txt` contains the following:
 
-1. gene_family - Cogent directory name
-2. 
+1. `gene_family` - Cogent directory name
+2. `input_size` - Number of Iso-Seq transcripts
+3. `num_Cogent_contigs` - Number of reconstructed sequences. This is the number of sequences in `cogent2.fa`. Ideally, we want this number to be 1. However, in many cases, there is not enough information from the Iso-Seq transcripts alone to resolve exon-exon ambiguities.
+4. `num_genome_contig` - How many distinct chromosomes in the reference genome did the sequences from `cogent2.fa` map back to. If `num_genome_contig` is 0, this means it is a *missing gene*. If `num_genome_contig` is 1, this means this gene family maps back to a continuous segment on the reference. If `num_genome_contig` is greater than 1, it could be a *broken gene (mis-assembly)* or that this Cogent family contains multiple highly similar genes.
+5. `genome_cov` - The total alignment coverage of `cogent2.fa` to the genome.
+6. `genome_acc` - The total alignment identity of `cogent2.fa` to the genome.
+7. `genome_chimeric` - If true, `cogent2.fa` maps to multiple chromosomes.
+8. `genome_contigs` - Chromosome or contig names `cogent2.fa` maps to.
+9. `num_blastn` - Number of sequences in `in.fa` that have a BLASTN hit.
+10. `blastn_best` - Description of the best BLASTN hit for all transcripts in `in.fa`.
