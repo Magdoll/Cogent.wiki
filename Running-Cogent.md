@@ -1,4 +1,4 @@
-Last Updated: 09/23/2019
+Last Updated: 09/24/2019
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
@@ -33,7 +33,9 @@ First, we run collapse script using 99% coverage and 95% identity - any transcri
 
 ```
 minimap2 -ax splice -t 30 -uf --secondary=no [genome].fasta hq.fasta > hq.fasta.sam
+
 sort -k 3,3 -k 4,4n hq.fasta.sam > hq.fasta.sorted.sam
+
 collapse_isoforms_by_sam.py --input hq.fasta -s hq.fasta.sorted.sam \
     -c 0.99 -i 0.95 -o hq.5merge
 ```
