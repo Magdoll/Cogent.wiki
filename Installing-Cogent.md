@@ -1,4 +1,4 @@
-Last Updated: 10/05/2018
+Last Updated: 09/24/2019
 
 * <a href="#conda">Installing Cogent using Anaconda</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
@@ -16,17 +16,16 @@ Cogent requires several Python libraries:
 * [scikit-image](http://scikit-image.org/)
 * Matplotlib
 * Biopython
-* bx-python ([pypi](https://pypi.python.org/pypi/bx-python/0.7.3), [conda](http://anaconda.org/cgat/bx-python))
+* bx-python 
 * PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](https://anaconda.org/conda-forge/pulp))
 * [Complete-Striped-Smith-Waterman-Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
 
 
 ## External Software Requirement
 
-(GMAP has been replaced by minimap2. No longer required!) 
 
-* [Minimap2](https://github.com/lh3/minimap2), tested on v2.7-r654
-* [Mash](https://github.com/marbl/Mash/releases), tested on v1.0.2
+* [Minimap2](https://github.com/lh3/minimap2), tested on v2.15-r905
+* [Mash](https://github.com/marbl/Mash/releases), tested on v2.1.1
 
 
 <a name="conda"/>
@@ -66,7 +65,7 @@ Once you have activated the virtualenv, you should see your prompt changing to s
 (5) Install additional libraries that we need
 ```
 conda install -n anaCogent biopython
-conda install -n anaCogent -c http://conda.anaconda.org/cgat bx-python
+conda install -n anaCogent -c bioconda bx-python
 conda install -n anaCogent -c conda-forge pulp
 ```
 
@@ -75,7 +74,7 @@ conda install -n anaCogent -c conda-forge pulp
 cd <your_dir>
 git clone https://github.com/Magdoll/Cogent.git
 cd Cogent
-git checkout tags/v3.3
+git checkout 
 git submodule update --init --recursive
 cd  Complete-Striped-Smith-Waterman-Library/src
 make
@@ -91,7 +90,7 @@ For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_p
 Now you should see that Cogent is installed by typing:
 ```
 (anaCogent)-bash-4.1$ run_mash.py --version
-run_mash.py Cogent 3.1
+run_mash.py Cogent x.y
 ```
 
 
@@ -108,7 +107,7 @@ Once minimap2 is compiled, you can add it to `$PATH` variable.
 To verify that you have minimap2 working, make sure that the following works at command line:
 ```
 bash-4.1$ minimap2 --version
-2.7-r654
+2.15-r905
 ```
 
 
@@ -116,8 +115,8 @@ bash-4.1$ minimap2 --version
 
 ```
 cd <your_dir>
-wget https://github.com/marbl/Mash/releases/download/v1.0.2/mash-Linux64-v1.0.2.tar.gz
-tar zxvf mash-Linux64-v1.0.2.tar.gz
+wget https://github.com/marbl/Mash/releases/download/vX.Y.Z/mash-Linux64-vX.Y.Z.tar.gz
+tar zxvf mash-Linux64-vX.Y.Z.tar.gz
 alias mash=`<your_dir>/mash`
 ```
 
@@ -134,7 +133,7 @@ To install Cupcake:
 ```
 $ git clone https://github.com/Magdoll/cDNA_Cupcake.git
 $ cd cDNA_Cupcake
-$ git checkout -b tofu2 tofu2_v21
+$ git checkout 
 $ python setup.py build
 $ python setup.py install
 ```
