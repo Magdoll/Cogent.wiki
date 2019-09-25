@@ -65,7 +65,7 @@ Once you have activated the virtualenv, you should see your prompt changing to s
 (5) Install additional libraries that we need
 ```
 conda install -n anaCogent biopython
-conda install -n anaCogent -c bioconda bx-python
+conda install -n anaCogent -c bcbio bx-python
 conda install -n anaCogent -c conda-forge pulp
 ```
 
