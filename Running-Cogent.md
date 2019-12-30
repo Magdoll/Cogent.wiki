@@ -1,4 +1,4 @@
-Last Updated: 09/24/2019
+Last Updated: 12/30/2019
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
