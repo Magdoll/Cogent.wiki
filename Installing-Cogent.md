@@ -1,4 +1,6 @@
-Last Updated: 09/24/2019
+Last Updated: 12/30/2019
+
+**NOTE!! This tutorial is written for the Python 3.7 version of Cogent (currently v6.0.0)**
 
 * <a href="#conda">Installing Cogent using Anaconda</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
@@ -18,7 +20,7 @@ Cogent requires several Python libraries:
 * Biopython
 * bx-python 
 * PuLP ([pypi](https://pypi.python.org/pypi/PuLP), [conda](https://anaconda.org/conda-forge/pulp))
-* [Complete-Striped-Smith-Waterman-Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
+* [parasail](https://github.com/jeffdaily/parasail)
 
 
 ## External Software Requirement
@@ -37,36 +39,32 @@ We will first install Anaconda and create a virtualenv under it.
 (1) [Download](https://www.continuum.io/downloads) Anaconda latest version.
 (2) Install Anaconda according to [tutorial](http://docs.continuum.io/anaconda/install#linux-install)
 ```
-bash ~/Downloads/Anaconda3-2.4.0-Linux-x86_64.sh
-export PATH=$HOME/anaconda2/bin:$PATH
+bash ~/Downloads/Anaconda3-2019.07-Linux-x86_64.sh
 ```
 
-For the `export` line, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
-
-
-(3) Confirm conda is installed and update conda
+(3) Create an Anaconda environment for Python 3.7
 ```
+export PATH="/home/anacondaPy37/bin:$PATH"
 conda -V
 conda update conda
+conda create -n anaCogent python=3.7 anaconda
+// remember to log out log in
+export PATH="/home/anacondaPy37/bin:$PATH"
+conda activate anaCogent
 ```
 
-(4) Create a virtual environment ([tutorial](http://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/20/conda/)). I will call it `anaCogent`. Type `y` to agree to the interactive questions.
-```
-conda create -n anaCogent python=2.7 anaconda
-source activate anaCogent
-```
-
-Once you have activated the virtualenv, you should see your prompt changing to something like this:
+Once you have activated the env, you should see your prompt changing to something like this:
 
 ```
 (anaCogent)-bash-4.1$
 ```
 
-(5) Install additional libraries that we need
+(4) Install additional libraries that we need
 ```
 conda install -n anaCogent biopython
 conda install -n anaCogent -c bcbio bx-python
 conda install -n anaCogent -c conda-forge pulp
+conda install -c bioconda parasail-python
 ```
 
 (5) Clone Cogent and install it
@@ -74,23 +72,15 @@ conda install -n anaCogent -c conda-forge pulp
 cd <your_dir>
 git clone https://github.com/Magdoll/Cogent.git
 cd Cogent
-git checkout 
-git submodule update --init --recursive
-cd  Complete-Striped-Smith-Waterman-Library/src
-make
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-cd ../../
 python setup.py build
 python setup.py install
 ```
 
-For the two lines of `export`, you may want to add them to `.bashrc` or `.bash_profile` in your home directory. Otherwise you will need to type it everytime you log in.
 
 Now you should see that Cogent is installed by typing:
 ```
 (anaCogent)-bash-4.1$ run_mash.py --version
-run_mash.py Cogent x.y
+run_mash.py Cogent x.y.z
 ```
 
 
@@ -150,13 +140,9 @@ Cogent includes a small example for testing. You can run it multiple ways.
 Via unittest:
 ```
 cd <cogent_directory>
-python setup.py test
+python -m unittest Cogent/test/test_cogent.py
 ```
 
-Directly running the test script:
-```
-python <cogent_directory>/Cogent/test/test_cogent.py
-```
 
 Or, running it as you would on a real sample, by executing several independent scripts:
 ```
