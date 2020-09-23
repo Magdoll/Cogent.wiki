@@ -1,6 +1,6 @@
-Last Updated: 12/30/2019
+Last Updated: 09/23/2020
 
-**NOTE!! This tutorial is written for the Python 3.7 version of Cogent (currently v6.0.0)**
+**NOTE!! This tutorial is written for the Python 3.7 version of Cogent**
 
 * <a href="#conda">Installing Cogent using Anaconda</a>
 * <a href="#gmap">Installing Minimap2 and Mash</a>
@@ -14,7 +14,7 @@ Cogent requires several Python libraries:
 
 * Numpy
 * Scipy
-* Networkx
+* Networkx (v2.5 is the current tested version)
 * [scikit-image](http://scikit-image.org/)
 * Matplotlib
 * Biopython
