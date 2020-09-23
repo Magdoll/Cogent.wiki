@@ -1,4 +1,4 @@
-Last Updated: 12/30/2019
+Last Updated: 09/23/2020
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
@@ -60,10 +60,8 @@ Cogent consists of two parts: **family finding** and **coding genome reconstruct
 If you installed Cogent using [Anaconda](https://github.com/Magdoll/Cogent/wiki/Installing-Cogent#conda), you'll first activate the environment via:
 
 ```
-export PATH=$HOME/anaconda2/bin:$PATH
-source activate anaCogent
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
-export PYTHONPATH=$PYTHONPATH:<your_dir>/Cogent/Complete-Striped-Smith-Waterman-Library/src
+export PATH=$HOME/anaconda3/bin:$PATH
+source activate anaCogent3
 ```
 
 
