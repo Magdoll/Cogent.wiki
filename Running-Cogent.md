@@ -1,4 +1,7 @@
-Last Updated: 09/23/2020
+<a href="https://www.pacb.com/hifi-webinar">![](https://github.com/Magdoll/images_public/blob/master/banners/test.png?raw=true)</a>
+
+
+Last Updated: 03/12/2021
 
 ***
 * <a href="#best">How to use Cogent? Best Practice Guide</a>
